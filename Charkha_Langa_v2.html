@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthani Folk Lyric Archive — चरखा / Charkha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #100c1c;
+  --surface:   #19132e;
+  --surface2:  #221a3a;
+  --border:    #2d2248;
+  --gold:      #c9973a;
+  --gold-lt:   #e3b86a;
+  --rust:      #b84a2c;
+  --rust-lt:   #d4633f;
+  --cream:     #ede5d2;
+  --muted:     #7a6e98;
+  --text:      #c8bedd;
+  --green:     #3d8c5a;
+  --green-lt:  #5cb87a;
+  --teal:      #2a7d8c;
+  --teal-lt:   #4aacbf;
+  --purple:    #7a4a9c;
+  --purple-lt: #a872cc;
+  --amber:     #b87a20;
+  --amber-lt:  #d4a040;
+  --rose:      #9c3a6a;
+  --rose-lt:   #c85a8a;
+}
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── SCROLL PROGRESS ─────────────────────── */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--gold); z-index: 9999;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ─── HEADER ──────────────────────────────── */
+header {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #0a0716 0%, #100c1c 100%);
+}
+
+.top-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 26px; border-bottom: 1px solid var(--border);
+  font-family: 'DM Mono', monospace; font-size: 11px;
+}
+
+/* ─── BACK BUTTON ─────────────────────────── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); text-decoration: none;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 11px; border: 1px solid var(--border);
+  border-radius: 2px; transition: all .2s; flex-shrink: 0;
+}
+.back-btn:hover {
+  color: var(--cream); border-color: var(--muted);
+  background: rgba(255,255,255,0.04);
+}
+.back-arrow { font-size: 12px; line-height: 1; }
+
+.site-logo {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--cream); letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 18px; height: 18px; border: 1.5px solid var(--rust);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--rust);
+}
+.top-nav { margin-left: auto; display: flex; gap: 22px; }
+.top-nav a {
+  color: var(--muted); text-decoration: none; letter-spacing: 0.1em;
+  text-transform: uppercase; font-size: 10px; transition: color .2s;
+}
+.top-nav a:hover { color: var(--gold); }
+
+.song-header { padding: 18px 26px 14px; }
+.genre-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(184,122,32,0.15); border: 1px solid rgba(184,122,32,0.35);
+  color: var(--amber-lt); font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 2px; margin-bottom: 10px;
+}
+.song-title-deva {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; color: var(--cream); font-weight: 400;
+  line-height: 1.2; margin-bottom: 2px;
+}
+.song-title-roman {
+  font-family: 'Crimson Pro', serif; font-style: italic;
+  font-size: 16px; color: var(--muted); margin-bottom: 14px;
+}
+.meta-row { display: flex; gap: 0; flex-wrap: wrap; }
+.meta-item {
+  display: flex; align-items: baseline; gap: 6px; font-size: 13px;
+  padding-right: 18px; margin-right: 18px;
+  border-right: 1px solid var(--border);
+}
+.meta-item:last-child { border-right: none; }
+.meta-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.meta-value { color: var(--text); }
+
+/* ─── COMMUNITY DROPDOWN ──────────────────── */
+.community-toggle {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 26px 0;
+  padding: 9px 14px;
+  background: rgba(74,172,191,0.07);
+  border: 1px solid rgba(74,172,191,0.22);
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--teal-lt); letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background .2s, border-color .2s;
+  user-select: none;
+}
+.community-toggle:hover {
+  background: rgba(74,172,191,0.12);
+  border-color: rgba(74,172,191,0.35);
+}
+.community-toggle .toggle-arrow {
+  margin-left: auto; font-size: 11px;
+  display: inline-block;
+  transition: transform .25s ease;
+}
+.community-toggle.open { border-bottom-color: transparent; }
+.community-toggle.open .toggle-arrow { transform: rotate(180deg); }
+
+.community-icon { font-size: 12px; opacity: 0.7; }
+
+.community-panel {
+  display: none;
+  margin: 0 26px 14px;
+  background: var(--surface);
+  border: 1px solid rgba(74,172,191,0.22);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+}
+.community-panel.open {
+  display: block;
+  animation: expandDown .25s ease;
+}
+
+@keyframes expandDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.community-inner { padding: 18px 20px 28px; }
+
+.community-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-bottom: 14px;
+}
+.community-col-title {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--teal-lt); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 8px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.community-col-body {
+  font-family: 'Crimson Pro', serif; font-size: 13.5px;
+  color: var(--text); line-height: 1.8;
+}
+.community-img {
+  width: 100%; max-height: 130px; object-fit: cover;
+  border-radius: 2px; display: block; margin-bottom: 6px;
+}
+.community-img-caption {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--muted); line-height: 1.5; margin-bottom: 10px;
+}
+.community-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.community-tag {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 20px;
+  background: rgba(74,172,191,0.1); color: var(--teal-lt);
+  border: 1px solid rgba(74,172,191,0.25);
+}
+
+/* ─── AUDIO ───────────────────────────────── */
+.audio-strip {
+  background: var(--surface); border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 26px; display: flex; align-items: center; gap: 14px;
+}
+.play-btn {
+  width: 34px; height: 34px; background: var(--amber); border: none;
+  border-radius: 50%; color: white; font-size: 13px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background .2s;
+}
+.play-btn:hover { background: var(--amber-lt); }
+.waveform {
+  flex: 1; height: 34px; position: relative; cursor: pointer;
+  background: var(--surface2); border-radius: 2px; overflow: hidden;
+}
+.wave-bars {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; gap: 1.5px; padding: 0 4px;
+}
+.wave-bars span {
+  flex: 1; background: var(--amber); opacity: 0.4; border-radius: 1px;
+  transition: opacity .15s;
+}
+.wave-bars span.played { opacity: 0.85; }
+.wave-progress {
+  position: absolute; top: 0; left: 0; height: 100%;
+  width: 0%; background: rgba(184,122,32,0.12);
+  border-right: 2px solid var(--amber-lt); pointer-events: none;
+  transition: width 0.25s linear;
+}
+.audio-time {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--muted); flex-shrink: 0; min-width: 80px; text-align: right;
+}
+
+/* ─── LEGEND BAR ──────────────────────────── */
+.legend-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 7px 26px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.legend-bar-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-right: 2px;
+}
+.leg-pill {
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted);
+}
+.leg-swatch { width: 20px; height: 3px; border-radius: 2px; }
+
+/* ─── MAIN LAYOUT ─────────────────────────── */
+.main { display: grid; grid-template-columns: 1fr 420px; flex: 1; }
+
+/* ─── LYRIC PANEL ─────────────────────────── */
+.lyric-panel {
+  padding: 24px 28px; border-right: 1px solid var(--border);
+  overflow-y: auto; max-height: calc(100vh - 210px);
+}
+
+.layer-bar {
+  display: flex; gap: 6px; margin-bottom: 16px;
+  align-items: center; flex-wrap: wrap;
+}
+.layer-tag {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.layer-tag.on { background: var(--amber); border-color: var(--amber); color: white; }
+.layer-bar-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--border); margin-left: auto; letter-spacing: 0.08em;
+}
+
+.source-box {
+  background: var(--surface); border-left: 3px solid var(--amber);
+  padding: 10px 14px; margin-bottom: 22px; font-size: 12px;
+  font-family: 'DM Mono', monospace; color: var(--muted); line-height: 1.65;
+}
+.source-box strong { color: var(--amber-lt); }
+
+.stanza { margin-bottom: 30px; }
+.stanza-label {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.stanza-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.line { margin-bottom: 18px; }
+
+.deva  { font-family: 'Playfair Display', serif; font-size: 21px; color: var(--cream); line-height: 1.65; margin-bottom: 3px; }
+.roman { font-family: 'Crimson Pro', serif; font-style: italic; font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 2px; }
+.trans { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text); line-height: 1.55; }
+
+body.hide-deva  .deva  { display: none; }
+body.hide-roman .roman { display: none; }
+body.hide-trans .trans { display: none; }
+
+/* Annotatable words */
+.w {
+  cursor: pointer;
+  border-bottom: 2px dashed;
+  transition: background 0.3s, border-bottom 0.3s;
+  padding-bottom: 1px;
+  border-radius: 2px;
+}
+.w.t-charkha  { border-bottom-color: var(--amber-lt); }
+.w.t-labor    { border-bottom-color: var(--green-lt); }
+.w.t-social   { border-bottom-color: #b0a0d8; }
+.w.t-ornament { border-bottom-color: var(--gold-lt); }
+.w.t-langa    { border-bottom-color: var(--teal-lt); }
+.w.t-economy  { border-bottom-color: var(--rose-lt); }
+
+.w.t-charkha:hover  { background: rgba(184,122,32,0.1); }
+.w.t-labor:hover    { background: rgba(92,184,122,0.1); }
+.w.t-social:hover   { background: rgba(176,160,216,0.1); }
+.w.t-ornament:hover { background: rgba(201,151,58,0.1); }
+.w.t-langa:hover    { background: rgba(74,172,191,0.1); }
+.w.t-economy:hover  { background: rgba(200,90,138,0.1); }
+
+.w.active.t-charkha  { border-bottom: 2px solid var(--amber-lt);  background: rgba(184,122,32,0.15); }
+.w.active.t-labor    { border-bottom: 2px solid var(--green-lt);  background: rgba(92,184,122,0.15); }
+.w.active.t-social   { border-bottom: 2px solid #b0a0d8;          background: rgba(176,160,216,0.15); }
+.w.active.t-ornament { border-bottom: 2px solid var(--gold-lt);   background: rgba(201,151,58,0.15); }
+.w.active.t-langa    { border-bottom: 2px solid var(--teal-lt);   background: rgba(74,172,191,0.15); }
+.w.active.t-economy  { border-bottom: 2px solid var(--rose-lt);   background: rgba(200,90,138,0.15); }
+
+.stanza-div { height: 1px; background: var(--border); margin-bottom: 30px; }
+
+/* ─── ANNOTATION PANEL ────────────────────── */
+.ann-panel {
+  background: var(--surface); display: flex; flex-direction: column;
+  overflow: hidden; max-height: calc(100vh - 210px);
+}
+.ann-header {
+  background: var(--surface2); padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.ann-header-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.ann-header-text {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.ann-body { flex: 1; overflow-y: auto; padding: 20px 18px; }
+
+.placeholder {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 280px; text-align: center;
+  color: var(--muted); gap: 10px; padding: 32px;
+}
+.ph-glyph { font-size: 36px; opacity: 0.25; font-family: 'Playfair Display', serif; }
+.ph-text { font-size: 14px; line-height: 1.6; }
+.ph-hint { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--border); margin-top: 4px; }
+
+.ann-card { display: none; }
+.ann-card.show { display: block; animation: cardFadeIn 0.3s ease; }
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ann-word-deva {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  color: var(--amber-lt); margin-bottom: 2px; line-height: 1.35;
+}
+.ann-word-roman {
+  font-family: 'Crimson Pro', serif; font-style: italic;
+  font-size: 13px; color: var(--muted); margin-bottom: 12px;
+}
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.badge {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 20px;
+}
+.b-charkha  { background: rgba(184,122,32,0.15); color: var(--amber-lt);  border: 1px solid rgba(184,122,32,0.3); }
+.b-labor    { background: rgba(61,140,90,0.15);  color: var(--green-lt);  border: 1px solid rgba(61,140,90,0.3); }
+.b-social   { background: rgba(122,110,152,0.2); color: #b0a0d8;          border: 1px solid rgba(122,110,152,0.3); }
+.b-ornament { background: rgba(201,151,58,0.15); color: var(--gold-lt);   border: 1px solid rgba(201,151,58,0.3); }
+.b-langa    { background: rgba(42,125,140,0.15); color: var(--teal-lt);   border: 1px solid rgba(42,125,140,0.3); }
+.b-economy  { background: rgba(156,58,106,0.15); color: var(--rose-lt);   border: 1px solid rgba(156,58,106,0.3); }
+
+.sec-title {
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted);
+  letter-spacing: 0.12em; text-transform: uppercase; margin: 14px 0 6px;
+}
+.sec-body {
+  font-family: 'Crimson Pro', serif; font-size: 14px;
+  color: var(--text); line-height: 1.85; margin-bottom: 4px;
+}
+
+.loss-box {
+  margin-top: 14px; background: rgba(184,74,44,0.08);
+  border: 1px solid rgba(184,74,44,0.22); border-radius: 3px; padding: 12px 14px;
+}
+.loss-label {
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--rust);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;
+}
+.loss-body {
+  font-family: 'Crimson Pro', serif; font-size: 13px;
+  color: #d48a72; line-height: 1.75;
+}
+
+.ann-img {
+  width: 100%; max-height: 160px; object-fit: cover;
+  border-radius: 3px; display: block; margin: 10px 0 4px;
+}
+.ann-img-caption {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--muted); line-height: 1.5; margin-bottom: 12px;
+}
+
+/* Legend inside annotation panel */
+.legend {
+  border-top: 1px solid var(--border); padding: 10px 18px;
+  display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; background: var(--bg);
+}
+.leg-item {
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted);
+}
+.leg-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+  .lyric-panel {
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-y: visible;
+  }
+  .ann-panel {
+    max-height: 75vh;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+  }
+  .community-cols { grid-template-columns: 1fr; gap: 14px; }
+  .community-toggle, .community-panel { margin-left: 16px; margin-right: 16px; }
+  .song-header { padding: 14px 16px 12px; }
+  .top-bar { padding: 10px 16px; }
+  .audio-strip { padding: 10px 16px; }
+  .legend-bar { padding: 7px 16px; gap: 10px; }
+  .lyric-panel { padding: 18px 16px; }
+  .meta-item { margin-bottom: 4px; }
+  .song-title-deva { font-size: 26px; }
+  .layer-bar-label { display: none; }
+}
+
+@media (max-width: 480px) {
+  .top-nav { display: none; }
+  .back-btn .back-label { display: none; }
+  .song-title-deva { font-size: 22px; }
+  .meta-item { font-size: 12px; }
+  .legend-bar { gap: 8px; }
+  .leg-pill { font-size: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<audio id="audioPlayer" src="Charkha.mp3" preload="metadata"></audio>
+
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="index.html">
+      <span class="back-arrow">&#8592;</span>
+      <span class="back-label">Archive</span>
+    </a>
+    <a class="site-logo" href="index.html" style="text-decoration:none;color:inherit;">
+      <div class="logo-mark">◈</div>
+      Rajasthani Folk Lyric Archive
+    </a>
+    <nav class="top-nav">
+      <a href="index.html#songs">Songs</a>
+      <a href="index.html#map">Regions</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+
+  <div class="song-header">
+    <div class="genre-pill">◆ Langa Lok Geet · Marwar / Barmer · Sarangia Langa</div>
+    <div class="song-title-deva">चरखा</div>
+    <div class="song-title-roman">Charkha — "The Spinning Wheel"</div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-label">Tradition</span><span class="meta-value">Rajasthani Folk (Marwari / Langa)</span></div>
+      <div class="meta-item"><span class="meta-label">Composition</span><span class="meta-value">Traditional / oral — Sindhi Sipahi community</span></div>
+      <div class="meta-item"><span class="meta-label">Performed by</span><span class="meta-value">Langas of Marwar (Sindhi Sarangi)</span></div>
+      <div class="meta-item"><span class="meta-label">Song type</span><span class="meta-value">Women's work song — labour, economy, household</span></div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY DROPDOWN -->
+  <div class="community-toggle" id="communityToggle" onclick="toggleCommunity()" role="button" aria-expanded="false">
+    <span class="community-icon">◉</span>
+    About the Langa Community
+    <span class="toggle-arrow">▾</span>
+  </div>
+  <div class="community-panel" id="communityPanel" aria-hidden="true">
+    <div class="community-inner">
+      <div class="community-cols">
+        <div>
+          <div class="community-col-title">Who are the Langas?</div>
+          <div class="community-col-body">
+            The Langas are a hereditary Muslim musician community based primarily in Barmer and Jaisalmer districts of Rajasthan. They have historically served the Sindhi Sipahi community — a Rajput-affiliated agricultural caste — under the <em>jajmani</em> system: a hereditary patron-musician relationship in which Langas perform at births, weddings, and seasonal festivals in exchange for grain, cloth, and cash.
+            <br><br>
+            Two groups are distinguished by instrument: <em>Sarangia Langas</em>, who play the Sindhi Sarangi (a short-necked bowed string instrument distinct from the Hindustani sarangi), and <em>Surnai Langas</em>, who specialise in wind instruments. This recording is from the Sarangia Langa tradition.
+          </div>
+        </div>
+        <div>
+          <img class="community-img"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Rajasthani_folk_musicians.jpg/400px-Rajasthani_folk_musicians.jpg"
+            alt="Rajasthani folk musicians"
+            onerror="this.style.display='none'">
+          <div class="community-img-caption">Rajasthani folk musicians in performance · Wikimedia Commons</div>
+          <div class="community-col-title">Repertoire and live address</div>
+          <div class="community-col-body">
+            Langa repertoire includes wedding songs, work songs, devotional compositions, and patron praise songs. Live performance involves direct, improvised address to the <em>jajman</em> (patron). The recurring address <em>Lalji</em> in this song is directed at whoever is present in the room — not a narrative character. This relational dimension disappears entirely in studio recordings, where "Lalji" becomes an unexplained proper name.
+          </div>
+          <div class="community-col-title" style="margin-top:14px;">About this recording</div>
+          <div class="community-col-body">
+            This is a performance by ten Surnaiya Langas playing together — an unusual ensemble size that produces a particularly full, layered sound. Near the end, you will hear a child's voice join in. He is a child of the community, learning alongside his elders in the way this tradition has always been passed on.
+          </div>
+        </div>
+      </div>
+      <div class="community-tags">
+        <span class="community-tag">Barmer · Jaisalmer, Rajasthan</span>
+        <span class="community-tag">Muslim hereditary musicians</span>
+        <span class="community-tag">Sindhi Sarangi</span>
+        <span class="community-tag">Jajmani system</span>
+        <span class="community-tag">Sindhi Sipahi patrons</span>
+        <span class="community-tag">Sarangia &amp; Surnai traditions</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="audio-strip">
+  <button class="play-btn" id="playBtn" onclick="togglePlay()">&#9654;</button>
+  <div class="waveform" id="waveform" onclick="seekAudio(event)">
+    <div class="wave-bars" id="waveBars"></div>
+    <div class="wave-progress" id="waveProgress"></div>
+  </div>
+  <span class="audio-time" id="audioTime">0:00 / —:——</span>
+</div>
+
+<div class="legend-bar">
+  <span class="legend-bar-label">Key:</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:var(--amber-lt)"></span>The Charkha</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:var(--green-lt)"></span>Labour / Economy</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:#b0a0d8"></span>Social / Household</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:var(--gold-lt)"></span>Bridal Ornament</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:var(--teal-lt)"></span>Langa Tradition</span>
+  <span class="leg-pill"><span class="leg-swatch" style="background:var(--rose-lt)"></span>Migration / Absence</span>
+</div>
+
+<div class="main">
+
+  <!-- ── LYRIC PANEL ── -->
+  <div class="lyric-panel">
+
+    <div class="layer-bar">
+      <button class="layer-tag on" id="btn-deva"  onclick="toggleLayer('deva')">Rajasthani</button>
+      <button class="layer-tag on" id="btn-roman" onclick="toggleLayer('roman')">Roman</button>
+      <button class="layer-tag on" id="btn-trans" onclick="toggleLayer('trans')">English</button>
+      <span class="layer-bar-label">underlined phrases are annotated →</span>
+    </div>
+
+    <div class="source-box">
+      <strong>Source:</strong> Traditional oral composition of the Sindhi Sipahi community, as performed by Sarangia Langas of Marwar on Sindhi Sarangi. Mixed-register text: core verses in Marwari/Rajasthani. Composer unknown — credited as <em>traditional / oral</em>. Note on lyrics: "Lalji" is a performance address to the jajman (patron), not a character in the narrative. The lyric variant <em>नथड़ी / रखड़ी</em> (nose-ring / forehead ornament) differs across recordings; both noted in annotations.
+    </div>
+
+    <!-- REFRAIN -->
+    <div class="stanza">
+      <div class="stanza-label">Refrain — Address to the wheel</div>
+      <div class="line">
+        <div class="deva">ओ <span class="w t-charkha" onclick="show('bala')">बला रे</span>, जियो <span class="w t-charkha" onclick="show('bala')">बला रे</span></div>
+        <div class="roman">O <span class="w t-charkha" onclick="show('bala')">bala re</span>, jiyo <span class="w t-charkha" onclick="show('bala')">bala re</span></div>
+        <div class="trans">O my beloved, live long — O my beloved</div>
+      </div>
+      <div class="line">
+        <div class="deva"><span class="w t-charkha" onclick="show('bhumar')">भूमर चरखा भू</span></div>
+        <div class="roman"><span class="w t-charkha" onclick="show('bhumar')">Bhumar charkha bhu</span></div>
+        <div class="trans">The spinning wheel hums — the charkha turns and turns</div>
+      </div>
+      <div class="line">
+        <div class="deva">म्हारे घर <span class="w t-social" onclick="show('malik')">रो मालिक तू</span></div>
+        <div class="roman">Mhaare ghar <span class="w t-social" onclick="show('malik')">ro malik tu</span></div>
+        <div class="trans">You are the master of my house</div>
+      </div>
+      <div class="line">
+        <div class="deva">म्हारी <span class="w t-ornament" onclick="show('nathdi')">नथड़ी रो मोती तू</span></div>
+        <div class="roman">Mhaari <span class="w t-ornament" onclick="show('nathdi')">nathdi ro moti tu</span></div>
+        <div class="trans">You are the pearl of my nose-ring</div>
+      </div>
+      <div class="line">
+        <div class="deva">बला, <span class="w t-charkha" onclick="show('bhumar')">भूमर चरखा भू</span></div>
+        <div class="roman">Bala, <span class="w t-charkha" onclick="show('bhumar')">bhumar charkha bhu</span></div>
+        <div class="trans">O beloved — the charkha hums, the charkha turns</div>
+      </div>
+    </div>
+
+    <div class="stanza-div"></div>
+
+    <!-- VERSE 1 -->
+    <div class="stanza">
+      <div class="stanza-label">Verse 1 — The colourful wheel</div>
+      <div class="line">
+        <div class="deva"><span class="w t-charkha" onclick="show('rang-rangilo')">चरखो म्हारो रंग रंगीलो</span></div>
+        <div class="roman"><span class="w t-charkha" onclick="show('rang-rangilo')">Charkho mahro rang rangilo</span></div>
+        <div class="trans">My spinning wheel is so full of colour, so alive</div>
+      </div>
+      <div class="line">
+        <div class="deva"><span class="w t-langa" onclick="show('hun-charkhe')">हुँ चरखे री बाई लालजी</span></div>
+        <div class="roman"><span class="w t-langa" onclick="show('hun-charkhe')">Hun charkhe ri bai Lalji</span></div>
+        <div class="trans">I am the sister of the spinning wheel, O Lalji</div>
+      </div>
+      <div class="line">
+        <div class="deva">ओ बला रे, जियो बला रे</div>
+        <div class="roman">O bala re, jiyo bala re</div>
+        <div class="trans">O my beloved, live long — O my beloved</div>
+      </div>
+    </div>
+
+    <div class="stanza-div"></div>
+
+    <!-- VERSE 2 -->
+    <div class="stanza">
+      <div class="stanza-label">Verse 2 — The gossiping neighbour</div>
+      <div class="line">
+        <div class="deva"><span class="w t-social" onclick="show('padosan')">जाये पड़ोसन पाड़े बैठी, घर घर चुगलियाँ खाई</span></div>
+        <div class="roman"><span class="w t-social" onclick="show('padosan')">Jaaye padosan paade bethi, ghar ghar chugaliyan khai</span></div>
+        <div class="trans">The neighbour woman has gone and sat on the street — moving door to door, feasting on gossip</div>
+      </div>
+      <div class="line">
+        <div class="deva">ओ बला रे, जियो बला रे</div>
+        <div class="roman">O bala re, jiyo bala re</div>
+        <div class="trans">O my beloved, live long — O my beloved</div>
+      </div>
+    </div>
+
+    <div class="stanza-div"></div>
+
+    <!-- VERSE 3 -->
+    <div class="stanza">
+      <div class="stanza-label">Verse 3 — The earnings of the wheel</div>
+      <div class="line">
+        <div class="deva"><span class="w t-economy" onclick="show('charkhe-ri-kamai')">चरखे री कमाई</span> हो, अजी <span class="w t-economy" onclick="show('charkhe-ri-kamai')">चरखे री कमाई</span> में</div>
+        <div class="roman"><span class="w t-economy" onclick="show('charkhe-ri-kamai')">Charkhe ri kamai</span> ho, aji <span class="w t-economy" onclick="show('charkhe-ri-kamai')">charkhe ri kamai</span> mein</div>
+        <div class="trans">The earnings of the spinning wheel — ah, from those very earnings</div>
+      </div>
+      <div class="line">
+        <div class="deva">मैं तो <span class="w t-economy" onclick="show('nandal')">नन्दल ने परणाई</span></div>
+        <div class="roman">Main to <span class="w t-economy" onclick="show('nandal')">nandal ne parnaai</span></div>
+        <div class="trans">I married off Nandal</div>
+      </div>
+      <div class="line">
+        <div class="deva">लालजी <span class="w t-economy" onclick="show('charkhe-ri-kamai')">चरखे री कमाई</span></div>
+        <div class="roman">Lalji <span class="w t-economy" onclick="show('charkhe-ri-kamai')">charkhe ri kamai</span></div>
+        <div class="trans">Lalji — the earnings of the spinning wheel</div>
+      </div>
+    </div>
+
+    <div class="stanza-div"></div>
+
+    <!-- VERSE 4 -->
+    <div class="stanza">
+      <div class="stanza-label">Verse 4 — The cost of care</div>
+      <div class="line">
+        <div class="deva">नन्दल ने परणाई मैं तो <span class="w t-economy" onclick="show('hivdo-haar')">हिवड़े हार गवाई</span></div>
+        <div class="roman">Nandal ne parnaai main to <span class="w t-economy" onclick="show('hivdo-haar')">hivde haar gavaai</span></div>
+        <div class="trans">I married off Nandal — and in doing so, I lost the necklace of my heart</div>
+      </div>
+      <div class="line">
+        <div class="deva">बला रे, बला रे</div>
+        <div class="roman">Bala re, bala re</div>
+        <div class="trans">O beloved, O beloved</div>
+      </div>
+    </div>
+
+    <div class="stanza-div"></div>
+
+    <!-- ADDITIONAL VERSE -->
+    <div class="stanza">
+      <div class="stanza-label">Additional verse — Twelve years away (common variant)</div>
+      <div class="line">
+        <div class="deva"><span class="w t-economy" onclick="show('barah-baras')">बाराह बरस सूं कामद आयो</span>, कईं कईं चीजां लायो</div>
+        <div class="roman"><span class="w t-economy" onclick="show('barah-baras')">Baraah baras sun kaamad aayo</span>, kain kain cheezan laayo</div>
+        <div class="trans">After twelve years, the earning-man came home — bringing many, many things</div>
+      </div>
+      <div class="line">
+        <div class="deva">लालजी कईं कईं चीजां लायो</div>
+        <div class="roman">Lalji kain kain cheezan laayo</div>
+        <div class="trans">Lalji — he brought so many things</div>
+      </div>
+      <div class="line">
+        <div class="deva">अजी <span class="w t-social" onclick="show('hokliyo')">हाथ में होकलियो लायो</span>, चना चाबतो आयो</div>
+        <div class="roman">Aji <span class="w t-social" onclick="show('hokliyo')">haath mein hokliyo laayo</span>, chana chaabto aayo</div>
+        <div class="trans">He brought a fistful of chickpeas in his hand — and came home chewing them</div>
+      </div>
+      <div class="line">
+        <div class="deva"><span class="w t-social" onclick="show('ek-rupiya')">१ रुपिया — नणद भोजाई देखण बैठी, ओई खोटो लायो</span></div>
+        <div class="roman"><span class="w t-social" onclick="show('ek-rupiya')">1 rupiya — nanad bhojai dekhan bethi, oi khoto laayo</span></div>
+        <div class="trans">One rupee — sister-in-law and bhojai sat watching eagerly, and even that coin he brought was counterfeit</div>
+      </div>
+    </div>
+
+  </div><!-- /lyric-panel -->
+
+  <!-- ── ANNOTATION PANEL ── -->
+  <div class="ann-panel">
+    <div class="ann-header">
+      <div class="ann-header-dot"></div>
+      <span class="ann-header-text">Annotation</span>
+    </div>
+    <div class="ann-body">
+
+      <div class="placeholder" id="placeholder">
+        <div class="ph-glyph">◈</div>
+        <div class="ph-text">Click any highlighted phrase<br>to open its annotation</div>
+        <div class="ph-hint">Underlined words carry embedded<br>economic, social, and ritual meaning</div>
+      </div>
+
+      <!-- ── bala ── -->
+      <div class="ann-card" id="ann-bala">
+        <div class="ann-word-deva">बला / बला रे</div>
+        <div class="ann-word-roman">Bala / Bala re — "O beloved" / "O bravo"</div>
+        <div class="badges">
+          <span class="badge b-charkha">◈ Address to the Wheel</span>
+          <span class="badge b-langa">● Langa Performance</span>
+        </div>
+        <img class="ann-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Charkha_4.jpg/400px-Charkha_4.jpg"
+          alt="A traditional charkha spinning wheel"
+          onerror="this.style.display='none'">
+        <div class="ann-img-caption">A traditional charkha — the object addressed as <em>bala re</em>, "O beloved," in this refrain · Wikimedia Commons</div>
+        <div class="sec-title">The word and its double meaning</div>
+        <div class="sec-body">In Rajasthani and broader North Indian folk usage, <em>bala</em> carries two meanings simultaneously. The first is <em>beloved</em> or <em>dear one</em> — an intimate address used between a woman and her husband, or between a mother and child. The second is a Sanskrit-derived exclamation meaning <em>excellent</em> or <em>bravo</em>, used in praise of someone performing well. Both meanings are active in this song: the woman addresses the charkha as a beloved companion, and in the same breath praises it for the work it does. The suffix <em>re</em> is an intensifier of address, equivalent to "O" in English — making the call more intimate, more urgent, more alive.</div>
+        <div class="sec-title">Why the wheel is addressed as a living being</div>
+        <div class="sec-body">The address <em>jiyo bala re</em> — literally "live long, O beloved" — is the precise form of blessing that Rajasthanis offer to elders, newborns, and brides. To direct this blessing at a spinning wheel is a deliberate elevation: the charkha is not a tool but a household member whose continued functioning is indistinguishable from the wellbeing of a provider. If the wheel spins, the household survives. The blessing is both affectionate and deeply practical.</div>
+        <div class="loss-box">
+          <div class="loss-label">What is flattened in popular reuse</div>
+          <div class="loss-body">When Gandhi adopted the charkha as a nationalist symbol in the 1920s, he drew on folk associations that were already rich and specific. In the nationalist frame, the charkha represented Indian self-reliance as a political idea. In songs like this one, it represents a specific woman's survival strategy in a household where the male provider was chronically absent. The two meanings are related but not identical — and the folk original is the more precise document. When the Gandhian image circulates without this context, the domestic economics that made the wheel matter disappear entirely.</div>
+        </div>
+      </div>
+
+      <!-- ── bhumar ── -->
+      <div class="ann-card" id="ann-bhumar">
+        <div class="ann-word-deva">भूमर चरखा भू</div>
+        <div class="ann-word-roman">Bhumar charkha bhu — the wheel hums and turns</div>
+        <div class="badges">
+          <span class="badge b-charkha">◈ Onomatopoeia</span>
+          <span class="badge b-labor">● Labour Sound</span>
+        </div>
+        <img class="ann-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Charkha_spinning_wheel_detail.jpg/400px-Charkha_spinning_wheel_detail.jpg"
+          alt="Detail of a spinning charkha wheel and spindle"
+          onerror="this.style.display='none'">
+        <div class="ann-img-caption">Spindle and wheel of a charkha — the rotation produces the low drone the word <em>bhumar</em> imitates · Wikimedia Commons</div>
+        <div class="sec-title">Bhumar — the sound of spinning</div>
+        <div class="sec-body"><em>Bhumar</em> (also <em>bhumara</em>) is an onomatopoeic Rajasthani word for the low, continuous drone produced when a spinning wheel rotates — the sound of fibres being drawn and twisted under steady tension. The same root word is used for the hum of a bumblebee (<em>bhumara</em>), giving the charkha a quality of living vibration rather than mechanical noise. The final syllable <em>bhu</em> echoes and extends the sound, making the phrase itself spin as you say it. This kind of sound-mirroring — where the language enacts the thing it names — is a characteristic technique of Marwari oral poetry.</div>
+        <div class="sec-title">The charkha as ambient sound of solvency</div>
+        <div class="sec-body">In Marwari and Sindhi Sipahi households, the sound of a spinning wheel was the ambient sound of a functioning household economy. Women in the domestic space spun cotton thread that was either woven locally into cloth or sold as raw thread to traders and weavers. This was not supplementary work; in households where the male earner had left for months or years, it was often the only regular income. The <em>bhumar</em> of the charkha was, in that context, the sound of financial stability — the household's own heartbeat.</div>
+        <div class="sec-title">The charkha in the broader folk tradition</div>
+        <div class="sec-body">Across North India, the charkha appears in women's folk songs from Rajasthan to Punjab. In Sufi poetry — Shah Hussain, Bulleh Shah — the spinning wheel is a spiritual metaphor: the soul spinning thread as an act of devotion, or the human body as a wheel turning through its brief life. This song carries that resonance without being reducible to it. The wheel here is simultaneously a metaphysical companion and a specific, domestic, economic instrument whose <em>bhumar</em> is the sound of survival.</div>
+      </div>
+
+      <!-- ── rang-rangilo ── -->
+      <div class="ann-card" id="ann-rang-rangilo">
+        <div class="ann-word-deva">चरखो म्हारो रंग रंगीलो</div>
+        <div class="ann-word-roman">Charkho mahro rang rangilo — "My wheel is so full of colour"</div>
+        <div class="badges">
+          <span class="badge b-charkha">◈ Core Verse Phrase</span>
+          <span class="badge b-labor">● Pride in Labour</span>
+        </div>
+        <img class="ann-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Leheriya_Sarees_Jaipur.jpg/400px-Leheriya_Sarees_Jaipur.jpg"
+          alt="Leheriya fabric in Jaipur — the patterned dyed cloth produced from spun thread"
+          onerror="this.style.display='none'">
+        <div class="ann-img-caption">Leheriya saris in Jaipur — the dyed, patterned cloth that charkha-spun thread produced, making the wheel literally <em>rang rangilo</em> · Wikimedia Commons</div>
+        <div class="sec-title">What rangilo means — and what it does not mean</div>
+        <div class="sec-body"><em>Rangilo</em> (also <em>rangila</em>) is a high-praise word in Rajasthani. It means not simply "colourful" but <em>vibrant, festive, full of life</em> — the kind of word used for a particularly lively person, a spectacular fair, or a richly dyed fabric. Calling the charkha <em>rang rangilo</em> attributes it full human vitality. The doubling of the word root — <em>rang</em> (colour) followed by <em>rangilo</em> (the colourful one) — is a Rajasthani intensification device: it does not repeat for emphasis but deepens the quality, the way "very very" differs from "very." The phrase means something like "so very alive with colour, so extravagantly vibrant."</div>
+        <div class="sec-title">What colour the wheel actually carries</div>
+        <div class="sec-body">Traditional Rajasthani hand charkhas were often lacquered or painted in bright colours — red, saffron, yellow — making them decorative as well as functional objects within the home. Beyond the wheel itself, the <em>rang</em> the singer may be referencing is the colour of the thread it produces. Dyed cotton thread — particularly in the <em>panchrangi</em> (five-colour) palette used for leheriya cloth — was a specialised and prized product. A wheel that produces brightly dyed thread is literally a <em>rang rangilo</em> wheel: its output is colour, and colour is value.</div>
+      </div>
+
+      <!-- ── hun-charkhe ── -->
+      <div class="ann-card" id="ann-hun-charkhe">
+        <div class="ann-word-deva">हुँ चरखे री बाई</div>
+        <div class="ann-word-roman">Hun charkhe ri bai — "I am the sister of the spinning wheel"</div>
+        <div class="badges">
+          <span class="badge b-charkha">◈ Identity Claim</span>
+          <span class="badge b-langa">● Jajmani Address</span>
+        </div>
+        <div class="sec-title">Sister, not servant</div>
+        <div class="sec-body"><em>Bai</em> in Rajasthani means "sister" — a term of kinship that carries both affection and equality. To declare oneself the <em>bai</em> (sister) of the charkha is not a statement of submission to the wheel but of kinship with it. The wheel is not the woman's master or tool; it is her kin, her companion in labour, a member of the same household bound by the same necessity. This framing matters because it establishes the relationship as lateral, not hierarchical: the woman and the wheel are in the same situation, doing the same work, maintaining the same household.</div>
+        <div class="sec-title">Lalji — who is being addressed</div>
+        <div class="sec-body">The address <em>Lalji</em> appears throughout the song and is not a character in the narrative. In the Langa performance tradition, <em>Lalji</em> is a direct address to the <em>jajman</em> — the patron who has commissioned the performance — or to a respected male guest in the audience. Langa singing involves improvised, live address to the patron: naming them, praising them, weaving them into the song's fabric. When the singer says "I am the sister of the spinning wheel, O Lalji," she is simultaneously narrating the woman's identity and acknowledging the person in the room who is watching. This live relational dimension is entirely absent from studio recordings of the song, where "Lalji" becomes an unexplained proper name rather than a direct social act.</div>
+      </div>
+
+      <!-- ── malik ── -->
+      <div class="ann-card" id="ann-malik">
+        <div class="ann-word-deva">म्हारे घर रो मालिक तू</div>
+        <div class="ann-word-roman">Mhaare ghar ro malik tu — "You are the master of my house"</div>
+        <div class="badges">
+          <span class="badge b-social">◎ Household Authority</span>
+          <span class="badge b-economy">◆ Economic Substitute</span>
+        </div>
+        <div class="sec-title">What malik means in Rajasthani social grammar</div>
+        <div class="sec-body"><em>Malik</em> means master, owner, or head of the household — the person whose authority orders the domestic space. In Rajasthani custom, this role nominally belonged to the senior male: the husband or father-in-law. To call the charkha the <em>malik</em> of the house is therefore a precise and pointed statement: in the absence of the husband, the spinning wheel has taken his functional role. It earns the income that feeds the household. It is the agent around which domestic life organises itself. It holds the economic authority that the absent husband holds only in name.</div>
+        <div class="sec-title">The migration context that makes this claim legible</div>
+        <div class="sec-body">The Marwari and Sindhi Sipahi male tradition of extended labour migration is historically well documented. Men left their villages — sometimes for months, sometimes for years — to trade, to serve in other kingdoms, or to earn wages in distant cities. The Marwari community became one of the most geographically dispersed merchant communities in South Asia precisely through this pattern. The women who remained managed the household, the children, the agricultural tasks, and often a small craft economy of spinning or weaving. Calling the charkha the <em>malik</em> is not a metaphor but a ledger entry: this is who actually runs the household while the named malik is away.</div>
+      </div>
+
+      <!-- ── nathdi ── -->
+      <div class="ann-card" id="ann-nathdi">
+        <div class="ann-word-deva">नथड़ी रो मोती / रखड़ी</div>
+        <div class="ann-word-roman">Nathdi ro moti / Rakhdi — pearl of the nose-ring / forehead ornament</div>
+        <div class="badges">
+          <span class="badge b-ornament">● Bridal Ornament</span>
+          <span class="badge b-economy">◆ Economic Value</span>
+        </div>
+        <img class="ann-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Rajasthani_nath.jpg/400px-Rajasthani_nath.jpg" alt="Rajasthani nath nose ring" onerror="this.style.display='none'">
+        <div class="ann-img-caption">A Rajasthani nath (nose ring) — the moti (pearl) is its most precious and most precarious element · Wikimedia Commons</div>
+        <div class="sec-title">The nathdi and its pearl</div>
+        <div class="sec-body">The <em>nathdi</em> (the diminutive form of <em>nath</em>, nose ring) is one of the sixteen ornaments in the <em>Solah Shringar</em> — the ritual inventory of a married Rajasthani woman's dress that marks her as a <em>suhagan</em>, a woman whose husband is living. The <em>moti</em> (pearl) that hangs from the nathdi is its most valuable and most fragile component — small, round, easily lost. To equate the charkha with this pearl is a carefully chosen comparison: the wheel is both precious and indispensable, both delicate and central to what marks the woman as who she is.</div>
+        <div class="sec-title">The variant rakhdi</div>
+        <div class="sec-body">Some renditions of the song — including certain Langa performance traditions — use <em>rakhdi</em> in place of <em>nathdi</em>. A <em>rakhdi</em> is a forehead ornament, a decorative piece worn above the bindi by married women. The substitution does not change the song's structural logic: whether the comparison is to the nose-ring or the forehead piece, the charkha is placed at the most intimate layer of a woman's marital identity — the ornament that most visibly marks her as belonging to a living husband.</div>
+        <div class="loss-box">
+          <div class="loss-label">The ornament as economic safety net</div>
+          <div class="loss-body">In Rajasthani tradition, bridal jewellery was — and in many communities remains — the primary liquid asset a woman controlled. Ornaments were pawned in times of hardship and redeemed when income allowed. Calling the charkha the "pearl of the nose-ring" is also to say: the wheel is what prevents the jewellery from being pawned. The wheel generates the income that preserves the ornaments that preserve the woman's social standing. The chain of dependency runs from spinning thread to marital status, and it is real.</div>
+        </div>
+      </div>
+
+      <!-- ── padosan ── -->
+      <div class="ann-card" id="ann-padosan">
+        <div class="ann-word-deva">पड़ोसन पाड़े बैठी — घर घर चुगलियाँ खाई</div>
+        <div class="ann-word-roman">Padosan paade bethi — ghar ghar chugaliyan khai</div>
+        <div class="badges">
+          <span class="badge b-social">◎ Social Comparison</span>
+          <span class="badge b-labor">● Labour vs. Idleness</span>
+        </div>
+        <div class="sec-title">The padosan as counter-figure</div>
+        <div class="sec-body">The <em>padosan</em> — the neighbour woman — is a recurring figure in women's folk songs across North India. She is almost never named; she is a type. Her defining characteristic here is spatial: she has gone and <em>paade bethi</em> — sat herself down on the public street or threshold — and is moving from house to house consuming gossip. She is the anti-figure to the woman at the spinning wheel: outside rather than inside, idle rather than productive, publicly exposed rather than domestically contained.</div>
+        <div class="sec-title">What chugali meant in a village context</div>
+        <div class="sec-body"><em>Chugali</em> — gossip, tale-carrying, the deliberate spreading of damaging information — was not simply rudeness in the Rajasthani village social context. It was a specific transgression with real consequences. A woman's social standing, her family's reputation, her children's marriage prospects, and her household's access to communal networks all depended on how she was perceived by her neighbours. A chugaliyan-carrier who went door to door could damage all of this. The padosan in this verse is not merely lazy; she is potentially dangerous — and the singer's contrast with herself, quietly productive at the wheel, is both moral and strategic.</div>
+        <div class="sec-title">The structural argument of the verse</div>
+        <div class="sec-body">The padosan verse functions as the song's implicit argument for the charkha's social value beyond its economic one. The wheel keeps the woman inside, productive, and free from the kind of public exposure that makes her vulnerable to gossip or — worse — to becoming the padosan herself. In this reading, the charkha is not just income; it is dignity, domesticity, and social safety all compressed into one rotating object.</div>
+      </div>
+
+      <!-- ── charkhe-ri-kamai ── -->
+      <div class="ann-card" id="ann-charkhe-ri-kamai">
+        <div class="ann-word-deva">चरखे री कमाई</div>
+        <div class="ann-word-roman">Charkhe ri kamai — "the earnings of the spinning wheel"</div>
+        <div class="badges">
+          <span class="badge b-economy">◆ Economic Claim</span>
+          <span class="badge b-labor">● Women's Documented Income</span>
+        </div>
+        <img class="ann-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Indian_women_spinning_cotton.jpg/400px-Indian_women_spinning_cotton.jpg"
+          alt="Women spinning cotton — the labour the song documents as primary household income"
+          onerror="this.style.display='none'">
+        <div class="ann-img-caption">Women spinning cotton — the activity this song documents as primary household income, not supplementary work · Wikimedia Commons</div>
+        <div class="sec-title">Kamai — earned income, not windfall</div>
+        <div class="sec-body"><em>Kamai</em> comes from the verb <em>kamana</em>, to earn through sustained labour. In North Indian moral vocabulary, <em>kamai</em> carries strong connotations of honest work and rightful ownership: it is what you have made through your own effort and therefore genuinely yours. To say <em>charkhe ri kamai</em> is to claim the spinning wheel's output as a dignified, documented income — not supplementary work, not charity, but the primary financial resource of the household, rightfully named as such.</div>
+        <div class="sec-title">What the kamai financed: a wedding</div>
+        <div class="sec-body">The song does not leave the charkha's earnings abstract. It specifies exactly what they paid for: the marriage of Nandal. A Rajasthani wedding in the Marwari and Sindhi Sipahi communities was — and remains — one of the most expensive lifecycle obligations a family faces. The costs included dowry, the wedding feast, gifts and cloth for the bride's family, payment to officiating priests, and crucially, payment to musicians — the Langas themselves, who sang at these ceremonies as part of their jajmani obligation. The irony embedded in this particular performance context is considerable: the Langa musicians who perform this song about the charkha's kamai were likely themselves the recipients of the wedding income the charkha generated.</div>
+        <div class="loss-box">
+          <div class="loss-label">The Gandhian frame and what it displaced</div>
+          <div class="loss-body">When Gandhi elevated the charkha to a national symbol in the 1920s, he drew on existing folk associations while reshaping them for a political purpose. Research documented by Madhu Kishwar in Manushi notes that Rajasthani women's charkha songs predate the nationalist movement and articulate a form of economic agency that is specific, domestic, and non-political. The nationalist frame universalised the wheel into a symbol of Indian self-reliance. The folk original is more specific and more honest: it is a document of what one woman earned, what she paid for, and what it cost her to do it.</div>
+        </div>
+      </div>
+
+      <!-- ── nandal ── -->
+      <div class="ann-card" id="ann-nandal">
+        <div class="ann-word-deva">नन्दल ने परणाई</div>
+        <div class="ann-word-roman">Nandal ne parnaai — "I married off Nandal"</div>
+        <div class="badges">
+          <span class="badge b-economy">◆ Economic Achievement</span>
+          <span class="badge b-social">◎ Marriage as Obligation</span>
+        </div>
+        <div class="sec-title">Who is Nandal</div>
+        <div class="sec-body">Nandal is a diminutive folk form of Nandlal — a common name derived from one of Krishna's epithets (<em>Nandlal</em>, meaning "the darling of Nanda," Krishna's foster-father). As a name in this song, Nandal most likely refers to the woman's son, younger brother-in-law, or another junior male relative in the joint household. The specific relationship is deliberately unspecified in the oral tradition — the song's claim is generalised enough to be recognisable across different family structures while remaining specific enough to be emotionally real.</div>
+        <div class="sec-title">The social weight of the obligation</div>
+        <div class="sec-body">In Rajasthani custom, arranging and financing the marriage of younger family members was a core obligation of the household, particularly of its senior women. This was true even in the husband's absence — perhaps especially so, because an unmarried young man in the household was both a social liability and a personal responsibility. The woman who financed Nandal's wedding through her spinning income has discharged a major obligation that the absent husband had left undone. This is not celebrated in the song with triumph; it is stated as fact, immediately followed by the acknowledgement of what it cost.</div>
+      </div>
+
+      <!-- ── hivdo-haar ── -->
+      <div class="ann-card" id="ann-hivdo-haar">
+        <div class="ann-word-deva">हिवड़े हार गवाई</div>
+        <div class="ann-word-roman">Hivde haar gavaai — "I lost the necklace of my heart"</div>
+        <div class="badges">
+          <span class="badge b-economy">◆ Emotional Cost of Labour</span>
+          <span class="badge b-ornament">● Ornament Metaphor</span>
+        </div>
+        <div class="sec-title">The necklace of the heart</div>
+        <div class="sec-body"><em>Hivdo</em> (or <em>hivda</em>) is the Rajasthani word for the heart as the seat of feeling — not the anatomical organ but the place where emotions live. <em>Haar</em> is a garland or necklace, the most intimate and celebratory ornament a woman wears. <em>Hivde haar gavaai</em> — "I lost the necklace of my heart" — is a metaphor of emotional expenditure: the woman has given something from the deepest part of herself. The word <em>gavaai</em> (lost, squandered, irreversibly spent) confirms that this is not a temporary sacrifice but a permanent one. She did not lend from her heart; she lost from it.</div>
+        <div class="sec-title">Why this line is the song's pivot</div>
+        <div class="sec-body">Everything before this line celebrates the charkha's sufficiency — the wheel earns, the wheel provides, the wheel is the malik of the house. This line breaks that register. Having accomplished Nandal's wedding through her own labour, the woman acknowledges the toll. The song does not present the charkha's role as uncomplicated self-sufficiency or cheerful resilience. It presents it as what it was: a heavy responsibility carried alone, at emotional cost, in the absence of the person who should have shared it. This is the document the song preserves — not the triumph, but the price.</div>
+      </div>
+
+      <!-- ── barah-baras ── -->
+      <div class="ann-card" id="ann-barah-baras">
+        <div class="ann-word-deva">बाराह बरस सूं कामद आयो</div>
+        <div class="ann-word-roman">Baraah baras sun kaamad aayo — "After twelve years, the earning-man came home"</div>
+        <div class="badges">
+          <span class="badge b-economy">◆ Migration Duration</span>
+          <span class="badge b-social">◎ The Kaamad Figure</span>
+        </div>
+        <img class="ann-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Camel_train_Rajasthan.jpg/400px-Camel_train_Rajasthan.jpg"
+          alt="Camel train in Rajasthan — the route of Marwari labour migrants"
+          onerror="this.style.display='none'">
+        <div class="ann-img-caption">A camel train in Rajasthan — the mode of travel of the <em>kaamad</em>, the labour migrant whose twelve-year absence this verse accounts · Wikimedia Commons</div>
+        <div class="sec-title">Baraah baras — twelve years as a folk duration</div>
+        <div class="sec-body">Twelve years is not a casual detail. In Rajasthani folk literature and customary law, <em>baraah baras</em> (twelve years) is the conventional threshold duration of prolonged male absence — the point at which a migration becomes structurally significant, triggering specific social and legal questions around property, inheritance, and the woman's continued obligations to the household. Its use here signals not simply a long time but a culturally recognised and heavy period — the maximum sanctioned absence before the structure of the household itself comes under pressure.</div>
+        <div class="sec-title">The kaamad — a social category, not just a description</div>
+        <div class="sec-body"><em>Kaamad</em> comes from <em>kaam</em> (work, income) and refers specifically to the male labour migrant who has left his village to earn wages elsewhere and is expected to return with money. This was a recognised social role in the Marwari and Sindhi Sipahi communities, whose men spread across the Indian subcontinent through patterns of trade and seasonal migration that date back at least four centuries. The Marwari merchant diaspora — which became one of the most commercially powerful communities in South Asia — was built on precisely this structure: men left, women maintained. The kaamad's expected return with earnings was the social bargain on which the household's two economies (the charkha at home, the wage-labour away) were supposed to meet.</div>
+      </div>
+
+      <!-- ── hokliyo ── -->
+      <div class="ann-card" id="ann-hokliyo">
+        <div class="ann-word-deva">हाथ में होकलियो लायो — चना चाबतो आयो</div>
+        <div class="ann-word-roman">Haath mein hokliyo laayo — chana chaabto aayo</div>
+        <div class="badges">
+          <span class="badge b-social">◎ Comedic Critique</span>
+          <span class="badge b-economy">◆ The Failed Return</span>
+        </div>
+        <div class="sec-title">The punchline of twelve years</div>
+        <div class="sec-body">The song builds its final verse on a precise comic structure: the longer the announced absence, the higher the expected return. After twelve years, the household women — wife, sister-in-law, brother's wife — sit in anticipation of what the kaamad has brought back. The inventory is devastating in its smallness. <em>Hokliyo</em> is a fistful or small handful — specifically of roasted chickpeas, a common traveller's snack. He arrived home after twelve years away, chewing chickpeas he was carrying in his hand. The gap between the anticipation and the delivery is the joke; but it is the kind of joke that carries something heavier than laughter.</div>
+        <div class="sec-title">The folk critique inside the laughter</div>
+        <div class="sec-body">This verse is an example of Rajasthani <em>hansi-tholi</em> — jesting song that carries social critique inside the form of humour, making it receivable rather than confrontational. The critique being made is specific: the man who was away earning for twelve years came back with nothing. Meanwhile, the woman at home had spun enough thread to finance a wedding. The chickpeas are the kaamad's entire return on twelve years of absence; the charkha's kamai is the actual economic record of the household. The song presents both side by side and lets the comparison speak.</div>
+      </div>
+
+      <!-- ── ek-rupiya ── -->
+      <div class="ann-card" id="ann-ek-rupiya">
+        <div class="ann-word-deva">१ रुपिया — नणद भोजाई देखण बैठी — ओई खोटो लायो</div>
+        <div class="ann-word-roman">1 rupiya — nanad bhojai dekhan bethi — oi khoto laayo</div>
+        <div class="badges">
+          <span class="badge b-social">◎ Household Women Watching</span>
+          <span class="badge b-economy">◆ The Counterfeit Coin</span>
+        </div>
+        <div class="sec-title">Nanad and bhojai — the watching women</div>
+        <div class="sec-body"><em>Nanad</em> (husband's sister) and <em>bhojai</em> (brother's wife, also used for sister-in-law more broadly) are the two women in a Rajasthani joint household who are most alert to the returning male's behaviour and its consequences. Their relationship to each other is typically characterised in folk songs as watchful, competitive, and mutually observant. Here they are united in their expectation — <em>dekhan bethi</em>, sitting to watch — and united in their disappointment. The song names them not to mock them but to witness the moment of collective let-down.</div>
+        <div class="sec-title">Khoto — counterfeit, and what that means</div>
+        <div class="sec-body"><em>Khoto</em> means counterfeit, fake, not genuine — a word applied to coins that could not be used, to promises that could not be trusted, to people who were not what they presented themselves as. The one rupee the kaamad brought was already an insult after twelve years; that it was a counterfeit coin is the final layer of the song's verdict. In Rajasthani folk usage, calling something or someone <em>khoto</em> is one of the more damning assessments available. Applied to the kaamad's coin — and by extension, to the kaamad — it closes the case the song has been building: the wheel was real; the earner was counterfeit.</div>
+        <div class="sec-title">The Langa performing this song for the Sindhi Sipahi patron</div>
+        <div class="sec-body">The social complexity of this performance deserves to be named. The Langas are the hereditary musicians of the Sindhi Sipahi community — they serve these families at births, weddings, and festivals under the jajmani system. The kaamad in this song is almost certainly a Sindhi Sipahi man — the same community whose wedding the Langa's performance would be celebrating. The song's critique of male migrant failure to provide is being performed, with the full irony of the hansi-tholi tradition, in the home of the very family it critiques. This is what it means for music to be embedded in social life: the critique and the celebration are inseparable, and the Langa community holds them both simultaneously.</div>
+      </div>
+
+    </div><!-- /ann-body -->
+
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>The Charkha</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--green-lt)"></div>Labour</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#b0a0d8"></div>Social</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--gold-lt)"></div>Ornament</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--teal-lt)"></div>Langa</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--rose-lt)"></div>Migration</div>
+    </div>
+  </div><!-- /ann-panel -->
+
+</div><!-- /main -->
+
+<script>
+// ─── WAVEFORM GENERATION ───────────────────────
+const container = document.getElementById('waveBars');
+const BAR_COUNT = 90;
+for (let i = 0; i < BAR_COUNT; i++) {
+  const bar = document.createElement('span');
+  const h = 18 + Math.sin(i * 0.35) * 12 + Math.sin(i * 0.9) * 6 + Math.random() * 16;
+  bar.style.height = Math.max(8, h) + '%';
+  container.appendChild(bar);
+}
+
+// ─── AUDIO PLAYER ─────────────────────────────
+const audio    = document.getElementById('audioPlayer');
+const playBtn  = document.getElementById('playBtn');
+const progress = document.getElementById('waveProgress');
+const timeDisp = document.getElementById('audioTime');
+const waveform = document.getElementById('waveform');
+const bars     = container.querySelectorAll('span');
+
+function fmt(s) {
+  if (!s || isNaN(s)) return '—:——';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+function togglePlay() {
+  if (audio.paused) { audio.play(); playBtn.innerHTML = '&#9646;&#9646;'; }
+  else              { audio.pause(); playBtn.innerHTML = '&#9654;'; }
+}
+
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  const pct = audio.currentTime / audio.duration;
+  progress.style.width = (pct * 100) + '%';
+  timeDisp.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+  const filled = Math.floor(pct * BAR_COUNT);
+  bars.forEach((b, i) => { b.classList.toggle('played', i < filled); });
+});
+
+audio.addEventListener('ended', () => {
+  playBtn.innerHTML = '&#9654;';
+  progress.style.width = '0%';
+  bars.forEach(b => b.classList.remove('played'));
+});
+
+audio.addEventListener('loadedmetadata', () => {
+  timeDisp.textContent = '0:00 / ' + fmt(audio.duration);
+});
+
+function seekAudio(e) {
+  if (!audio.duration) return;
+  const rect = waveform.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const pct = Math.max(0, Math.min(1, x / rect.width));
+  audio.currentTime = pct * audio.duration;
+  if (audio.paused) { audio.play(); playBtn.innerHTML = '&#9646;&#9646;'; }
+}
+
+// ─── LAYER TOGGLES ────────────────────────────
+const layerMap = {
+  'deva':  { btn: document.getElementById('btn-deva'),  cls: 'hide-deva'  },
+  'roman': { btn: document.getElementById('btn-roman'), cls: 'hide-roman' },
+  'trans': { btn: document.getElementById('btn-trans'), cls: 'hide-trans' },
+};
+
+function toggleLayer(key) {
+  const { btn, cls } = layerMap[key];
+  const isOn = btn.classList.contains('on');
+  const onCount = Object.values(layerMap).filter(l => l.btn.classList.contains('on')).length;
+  if (isOn && onCount === 1) return;
+  btn.classList.toggle('on', !isOn);
+  document.body.classList.toggle(cls, isOn);
+}
+
+// ─── ANNOTATION LOGIC ─────────────────────────
+function show(id) {
+  document.getElementById('placeholder').style.display = 'none';
+  document.querySelectorAll('.ann-card').forEach(c => c.classList.remove('show'));
+  document.querySelectorAll('.w').forEach(w => w.classList.remove('active'));
+  const card = document.getElementById('ann-' + id);
+  if (card) {
+    card.classList.add('show');
+    const panel = document.querySelector('.ann-body');
+    if (panel) panel.scrollTop = 0;
+  }
+  document.querySelectorAll(`[onclick="show('${id}')"]`).forEach(el => el.classList.add('active'));
+}
+
+// ─── COMMUNITY TOGGLE ─────────────────────────
+function toggleCommunity() {
+  const toggle = document.getElementById('communityToggle');
+  const panel  = document.getElementById('communityPanel');
+  const isOpen = toggle.classList.contains('open');
+  toggle.classList.toggle('open');
+  panel.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(!isOpen));
+  panel.setAttribute('aria-hidden', String(isOpen));
+}
+
+// ─── SCROLL PROGRESS BAR ──────────────────────
+(function() {
+  var bar = document.getElementById('scroll-progress');
+  document.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY || window.pageYOffset;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (docH > 0 ? (scrollTop / docH) * 100 : 0) + '%';
+  });
+})();
+</script>
+</body>
+</html>
